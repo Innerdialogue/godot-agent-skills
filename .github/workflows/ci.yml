@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify skill metadata, links, and examples
+        run: sh scripts/verify.sh
+
+      - name: Syntax-check installer
+        run: sh -n scripts/install.sh
+
+      - name: List skills
+        run: sh scripts/install.sh --list
+
+      - name: Install all skills into a temporary directory
+        run: |
+          rm -rf /tmp/ci-install-check
+          sh scripts/install.sh --all --target /tmp/ci-install-check
+          for s in godot-gdscript-debugging godot-scene-architecture godot-mobile-performance; do
+            test -f "/tmp/ci-install-check/$s/SKILL.md" || { echo "missing /tmp/ci-install-check/$s/SKILL.md"; exit 1; }
+            echo "installed /tmp/ci-install-check/$s/SKILL.md"
+          done
+          test "$(find /tmp/ci-install-check -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 3

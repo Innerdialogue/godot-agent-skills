@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://bullet_pool.gd" id="1_pool"]
+[ext_resource type="Script" path="res://enemy_group.gd" id="2_group"]
+
+[node name="Arena" type="Node2D"]
+
+[node name="BulletPool" type="Node2D" parent="."]
+script = ExtResource("1_pool")
+
+[node name="Label" type="Label" parent="BulletPool"]
+unique_name_in_owner = true
+
+[node name="EnemyGroup" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("2_group")

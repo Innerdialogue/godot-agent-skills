@@ -1,0 +1,51 @@
+# godot-agent-skills
+
+> Three portable AI agent skills for Godot 4 and GDScript (debugging, scene architecture, and mobile performance), with before/after examples and one-command installers for Cursor, Claude Code, Codex, or any skills directory.
+
+Repository: https://github.com/Innerdialogue/godot-agent-skills
+
+All links below are relative to the repository root, so this index works offline, in forks, and on GitHub.
+
+## Skills
+
+- [godot-gdscript-debugging](skills/godot-gdscript-debugging/SKILL.md): Reproduce, isolate, and fix Godot 4 GDScript runtime misbehaviour (null nodes, signal bugs, lifecycle ordering, freed nodes, frame-rate dependence) with root-cause evidence.
+- [godot-scene-architecture](skills/godot-scene-architecture/SKILL.md): Design, review, or refactor Godot 4 scene trees with signal-up / call-down, explicit dependencies, restrained Autoloads, and decoupled Resource data.
+- [godot-mobile-performance](skills/godot-mobile-performance/SKILL.md): Optimise Godot 4 mobile performance measure-first across draw calls, shader stutter, process and physics cost, and memory budgets.
+
+## References
+
+- [godot-gdscript-debugging: Lifecycle Ordering, Null Nodes and Deferred Calls](skills/godot-gdscript-debugging/references/lifecycle-and-null-nodes.md)
+- [godot-gdscript-debugging: _process vs _physics_process, Delta, and Freeing Nodes](skills/godot-gdscript-debugging/references/process-timing-and-lifecycle.md)
+- [godot-gdscript-debugging: Root-Cause-First Verification Checklist](skills/godot-gdscript-debugging/references/root-cause-verification.md)
+- [godot-gdscript-debugging: Signal Lifecycle Bugs](skills/godot-gdscript-debugging/references/signals.md)
+- [godot-scene-architecture: Autoload / Singleton Restraint](skills/godot-scene-architecture/references/autoloads.md)
+- [godot-scene-architecture: Resource Data vs Node Trees](skills/godot-scene-architecture/references/resources-vs-nodes.md)
+- [godot-scene-architecture: Signal Up, Call Down, and Safe Node References](skills/godot-scene-architecture/references/signal-up-call-down.md)
+- [godot-scene-architecture: Testable Scene Boundaries](skills/godot-scene-architecture/references/testable-scenes.md)
+- [godot-mobile-performance: Draw Calls and Batching](skills/godot-mobile-performance/references/draw-calls-and-batching.md)
+- [godot-mobile-performance: Measure-First Workflow](skills/godot-mobile-performance/references/measure-first.md)
+- [godot-mobile-performance: Mobile Texture and Memory Budgets](skills/godot-mobile-performance/references/mobile-memory-budgets.md)
+- [godot-mobile-performance: _process / _physics_process Allocations and Physics Budgets](skills/godot-mobile-performance/references/process-and-physics-budgets.md)
+- [godot-mobile-performance: Shader Compilation Stutter](skills/godot-mobile-performance/references/shader-compilation-stutter.md)
+
+## Examples
+
+- [godot-gdscript-debugging examples](examples/godot-gdscript-debugging/README.md): Before/after health bar and spawner snippets showing lifecycle, signal, delta, and freed-node fixes.
+- [godot-scene-architecture examples](examples/godot-scene-architecture/README.md): Before/after enemy, HUD, and level snippets replacing brittle node paths with signals and a Resource.
+- [godot-mobile-performance examples](examples/godot-mobile-performance/README.md): Before/after bullet pooling and MultiMesh snippets with a measurement table to fill in on the target device.
+- [godot-gdscript-debugging before/](examples/godot-gdscript-debugging/before/): Original snippets.
+- [godot-gdscript-debugging after/](examples/godot-gdscript-debugging/after/): Fixed snippets.
+- [godot-scene-architecture before/](examples/godot-scene-architecture/before/): Original snippets.
+- [godot-scene-architecture after/](examples/godot-scene-architecture/after/): Restructured snippets.
+- [godot-mobile-performance before/](examples/godot-mobile-performance/before/): Original snippets.
+- [godot-mobile-performance after/](examples/godot-mobile-performance/after/): Optimised snippets.
+
+## Repository files
+
+- [README.md](README.md): Summary of the 3 skills, install commands, examples overview, verification, tested hosts, and licence.
+- [AGENTS.md](AGENTS.md): Instructions for coding agents editing this repository.
+- [scripts/install.sh](scripts/install.sh): POSIX sh installer with --list, --all, --target, --dry-run, and --help.
+- [scripts/install.ps1](scripts/install.ps1): Windows PowerShell installer with -List, -All, -Target, -DryRun, and -Skills.
+- [scripts/verify.sh](scripts/verify.sh): Validates skill metadata, relative links, and example fixture integrity.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): Read-only CI (contents: read) running the verifier and installer checks.
+- [LICENSE](LICENSE): MIT licence for this repository.
